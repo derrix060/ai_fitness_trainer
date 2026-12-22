@@ -21,8 +21,9 @@ RUN apt-get update && \
     rm -rf /var/lib/apt/lists/*
 
 # Install Claude CLI (native binary)
-RUN curl -fsSL https://downloads.claude.ai/claude-code-releases/bootstrap.sh | bash && \
-    cp /root/.local/share/claude/versions/* /usr/local/bin/claude
+ARG CLAUDE_CODE_VERSION=2.1.355
+RUN curl -fsSL https://downloads.claude.ai/claude-code-releases/bootstrap.sh | bash -s -- "$CLAUDE_CODE_VERSION" && \
+    cp "/root/.local/share/claude/versions/$CLAUDE_CODE_VERSION" /usr/local/bin/claude
 
 # Copy Go binaries
 COPY --from=builder /build/bot /app/bot
